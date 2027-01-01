@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gas Stash</title>
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="description" content="See what you actually kept on each delivery trip after gas. Works offline.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">⛽</span> Gas Stash</div>
+    <button id="btn-settings" class="btn small top-right" aria-expanded="false">⚙ Car &amp; gas</button>
+  </header>
+
+  <div id="update-banner" class="banner" hidden>
+    A new version is ready. <button id="btn-reload" class="btn small">Update now</button>
+  </div>
+
+  <main>
+    <!-- The one main thing: type the offer, see green or red right away -->
+    <section class="card">
+      <div class="grid2">
+        <label>Pay ($)<input id="t-pay" class="input big" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" autofocus></label>
+        <label>Miles<input id="t-miles" class="input big" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+      </div>
+
+      <div id="result" class="result empty">
+        <div id="r-verdict" class="result-verdict">Type the pay and miles</div>
+        <div class="result-label">You keep</div>
+        <div id="r-kept" class="result-kept">$0.00</div>
+        <div id="r-detail" class="result-detail"></div>
+      </div>
+
+      <button id="btn-save" class="btn primary wide" disabled>Log it</button>
+    </section>
+
+    <!-- Settings: set once -->
+    <section id="settings" class="card" hidden>
+      <h3>Your car and gas</h3>
+      <div class="grid2">
+        <label>Your car's MPG<input id="s-mpg" class="input" inputmode="decimal" placeholder="25"></label>
+        <label>Gas price ($/gal)<input id="s-gas" class="input" inputmode="decimal" placeholder="3.00"></label>
+      </div>
+      <h3 class="mt">Green when it pays at least</h3>
+      <div class="grid2">
+        <label>$ per mile<input id="s-mile" class="input" inputmode="decimal" placeholder="2.00"></label>
+      </div>
+      <p class="muted small">$2.00 a mile is the starting default. Change it to your own number. Set MPG to 0 if you use a bike (no gas). Saved on this device only.</p>
+      <div class="row">
+        <button id="btn-settings-done" class="btn primary">Done</button>
+        <button id="btn-clear-all" class="btn danger">Delete all trips</button>
+      </div>
+    </section>
+
+    <!-- Today -->
+    <section class="card">
+      <div id="today" class="today empty">
+        <div class="tot-label">Today</div>
+        <div id="today-num" class="today-num">$0.00</div>
+        <div id="today-verdict" class="today-verdict">No trips logged yet</div>
+        <div id="today-sub" class="muted small"></div>
+      </div>
+      <ul id="trips" class="trips"></ul>
+    </section>
+
+    <!-- Past days -->
+    <section id="past-card" class="card" hidden>
+      <h3>Past days</h3>
+      <ul id="days" class="days"></ul>
+    </section>
+
+    <p class="muted small center">Gas Stash is not linked to any delivery company. Your numbers stay on this device.</p>
+  </main>
+
+  <script src="js/calc.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

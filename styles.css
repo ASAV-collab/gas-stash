@@ -1,0 +1,96 @@
+/* --------------------------------------------------------------------------
+   styles.css - the look of Gas Stash. Dark theme, big readable text.
+   Change the colors here (the -- variables) to restyle the whole app.
+   -------------------------------------------------------------------------- */
+:root {
+  --bg: #0b0f17;
+  --panel: #141a24;
+  --panel-2: #1b2230;
+  --line: #263042;
+  --text: #e9eef6;
+  --muted: #8b96a8;
+  --accent: #ff6a2b;   /* main buttons */
+  --ok: #3ecf8e;       /* worth it */
+  --danger: #ff4d4f;   /* not worth it */
+  --radius: 14px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button, input { font: inherit; color: inherit; }
+h3 { margin: 0 0 10px; font-size: 1.1rem; }
+p { margin: 6px 0 12px; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; font-weight: 400; }
+.center { text-align: center; }
+.mt { margin-top: 18px; }
+[hidden] { display: none !important; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: rgba(11, 15, 23, .94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 800; font-size: 1.25rem; letter-spacing: .3px; }
+.top-right { margin-left: auto; }
+.banner { background: var(--panel-2); border-bottom: 1px solid var(--line); padding: 10px 16px; text-align: center; }
+
+/* ---------- Layout ---------- */
+main { max-width: 640px; margin: 0 auto; padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+.grid2 { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .95rem; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Buttons and inputs ---------- */
+.btn {
+  border: 1px solid var(--line); background: var(--panel-2);
+  padding: 10px 18px; border-radius: 10px; cursor: pointer; font-weight: 700;
+  min-height: 46px;
+}
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.danger { background: transparent; border-color: rgba(255, 77, 79, .6); color: var(--danger); }
+.btn.small { min-height: 38px; padding: 6px 12px; font-size: .9rem; }
+.btn.wide { width: 100%; font-size: 1.15rem; min-height: 56px; }
+.input { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 46px; }
+.input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.input.big { font-size: 1.6rem; font-weight: 700; min-height: 60px; }
+
+/* ---------- The big result ---------- */
+.result { margin: 16px 0; border-radius: var(--radius); padding: 18px 14px; text-align: center; border: 2px solid var(--line); background: var(--panel-2); }
+.result-label { font-size: 1rem; font-weight: 600; opacity: .85; }
+.result-kept { font-size: 3.4rem; font-weight: 900; line-height: 1.1; letter-spacing: -.5px; }
+.result-verdict { font-size: 1.8rem; font-weight: 900; margin-bottom: 6px; }
+.result-detail { margin-top: 8px; font-size: 1rem; }
+.result.good { background: rgba(62, 207, 142, .14); border-color: var(--ok); color: var(--ok); }
+.result.bad  { background: rgba(255, 77, 79, .14); border-color: var(--danger); color: var(--danger); }
+.result.good .result-detail, .result.bad .result-detail { color: var(--text); }
+.result.empty { color: var(--muted); }
+
+/* ---------- Today and past days ---------- */
+.today { text-align: center; border-radius: 12px; padding: 14px; background: var(--panel-2); border: 2px solid var(--line); }
+.today.good { border-color: var(--ok); background: rgba(62, 207, 142, .12); }
+.today.bad { border-color: var(--danger); background: rgba(255, 77, 79, .12); }
+.tot-label { font-weight: 700; color: var(--muted); }
+.today-num { font-size: 2.8rem; font-weight: 900; line-height: 1.1; }
+.today-verdict { font-weight: 800; font-size: 1.1rem; }
+.today.good .today-num, .today.good .today-verdict { color: var(--ok); }
+.today.bad .today-num, .today.bad .today-verdict { color: var(--danger); }
+.trips, .days { list-style: none; margin: 0; padding: 0; }
+.trips { margin-top: 8px; }
+.trip, .day { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid var(--line); }
+.days .day:first-child { border-top: 0; }
+.dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.dot.good { background: var(--ok); }
+.dot.bad { background: var(--danger); }
+.trip-main { flex: 1; min-width: 0; }
+.trip-kept, .day-kept { font-weight: 800; font-size: 1.2rem; }
+.good-text { color: var(--ok); }
+.bad-text { color: var(--danger); }
+.day-kept { margin-left: auto; font-size: 1.35rem; }
+.trip-del { background: none; border: 0; color: var(--muted); font-size: 1.4rem; cursor: pointer; padding: 4px 10px; min-height: 44px; }
